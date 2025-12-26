@@ -1,0 +1,81 @@
+﻿CONFIGURACIÓN PARA IMPORTAR EN Q(dvta)
+======================================
+
+ARCHIVO: Qdvta_REAL_DBF_20251222_2026.csv
+
+ESTRUCTURA DEL CSV:
+• Columnas: 51
+• Formato: CSV con encabezado
+• Codificación: UTF-8
+• Separador: Coma (,)
+
+CAMPOS DEL ENCABEZADO:
+1. CODIGO        → Código del artículo (ej: 1426056, 1426056M, S.01.010)
+2. DESCRIPCION   → Nombre completo (NOMART + NOMART2)
+3. GRUPO         → Grupo/Categoría (ej: 1AA03, SENSORES)
+4. ALTERNO       → Código alterno/referencia
+5. EXIST_ACT_TOTAL → Existencia actual TOTAL (entero)
+6. SALDO_INICIAL_TOTAL → Saldo inicial (0 por defecto)
+7-51. 01,02,03,...,45 → Existencias por bodega (enteros)
+
+DATOS REALES INCLUIDOS:
+=======================================
+PRODUCTO: 1426056
+• Código: 1426056
+• Descripción: FR L 1.2 50 MICRAS MANUAL SEMI AUTO | AR
+• Grupo: 1AA03
+• Alterno: T100205232100
+• Existencia: 6
+• Distribución: Bodegas 01, 03, 05 (2 unidades cada una)
+
+PRODUCTO: 1426056M
+• Código: 1426056M
+• Descripción: FR+L 1.2 50M 12BAR RMSA + MANOMETRO | MW 9800101
+• Grupo: 1AA01
+• Alterno: 1426056
+• Existencia: 0
+
+PRODUCTO: S.01.010
+• Código: S.01.010 (CON PUNTOS - verificar si Q(dvta) los mantiene)
+• Descripción: SENSOR 01.010
+• Grupo: SENSORES
+• Existencia: 45
+
+PRODUCTO: 000861
+• Código: 000861 (CON CEROS INICIALES - verificar si Q(dvta) los mantiene)
+• Descripción: TUERCA HEXAGONAL 3/8
+• Grupo: FERRETERIA
+• Existencia: 234
+
+INSTRUCCIONES DE IMPORTACIÓN EN Q(dvta):
+1. Ir a módulo de importación
+2. Seleccionar "Importar desde CSV"
+3. Elegir este archivo: C:\Users\hp\iCloudDrive\IgnumLotusIQ.v5.4.07\v5.4.07.01D\Q(dvta)\Data\Data Fons\output\Qdvta_REAL_DBF_20251222_2026.csv
+4. Configurar mapeo:
+   • CODIGO → Campo de código (DEBE SER TEXTO para mantener puntos/ceros)
+   • DESCRIPCION → Campo de descripción
+   • GRUPO → Campo de grupo/categoría
+   • ALTERNO → Campo de código alterno
+   • EXIST_ACT_TOTAL → Existencia total
+   • 01, 02, 03, ..., 45 → Campos de bodegas (45 campos)
+
+VERIFICACIONES POST-IMPORTACIÓN:
+✅ ¿1426056 se importó con existencia 6?
+✅ ¿1426056M aparece como producto diferente?
+✅ ¿S.01.010 MANTIENE LOS PUNTOS?
+✅ ¿000861 MANTIENE CEROS INICIALES?
+✅ ¿Los grupos 1AA03, 1AA03 se crearon?
+✅ ¿Las bodegas 01-45 se mapearon correctamente?
+
+PROBLEMAS ESPERADOS Y SOLUCIONES:
+1. SI LOS PUNTOS DESAPARECEN → Configurar campo "Código" como TEXTO, no número
+2. SI CEROS INICIALES DESAPARECEN → Campo "Código" como TEXTO
+3. SI BODEGAS NO SE IMPORTAN → Verificar nombres de columnas (deben ser 01, 02, 03...)
+4. SI EXISTENCIAS TIENEN DECIMALES → Configurar campo como ENTERO
+
+REPORTAR RESULTADOS:
+• Captura de pantalla de 1426056 importado
+• ¿Cómo aparece S.01.010? (con/sin puntos)
+• ¿Cómo aparece 000861? (con/sin ceros)
+• ¿Qué bodegas se crearon?
+• ¿Hubo errores durante la importación?

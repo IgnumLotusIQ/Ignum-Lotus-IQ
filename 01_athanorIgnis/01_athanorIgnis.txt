@@ -1,0 +1,11 @@
+# Ir a la carpeta 01_athanorIgnis
+cd ../../../../../../01_athanorIgnis
+
+# Verificar que estamos en la carpeta correcta
+pwd
+
+# Eliminar el archivo vacío de la carpeta equivocada (opcional)
+del ..\Q(dvta)\Data\Data Fons\dbf\prueba_skus_reales.php
+
+# Crear el archivo de prueba aquí
+notepad prueba_skus_reales.php

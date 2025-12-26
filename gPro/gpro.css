@@ -1,0 +1,168 @@
+/* gPro Framework - Dise¤o profesional Ignum */ 
+:root { 
+    --ignum-primary: #1a237e; 
+    --ignum-secondary: #283593; 
+    --ignum-accent: #3949ab; 
+    --ignum-success: #2e7d32; 
+    --ignum-warning: #f57c00; 
+    --ignum-danger: #c62828; 
+    --ignum-light: #f5f5f5; 
+    --ignum-dark: #121212; 
+    --ignum-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    --ignum-radius: 8px; 
+    --ignum-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); 
+} 
+ECHO est  activado.
+/* Reset y base */ 
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+ECHO est  activado.
+body { 
+    font-family: 'Segoe UI', 'Roboto', sans-serif; 
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); 
+    min-height: 100vh; 
+    color: #333; 
+} 
+ECHO est  activado.
+/* Contenedor principal */ 
+.gpro-container { 
+    max-width: 1400px; 
+    margin: 0 auto; 
+    padding: 20px; 
+} 
+ECHO est  activado.
+/* Header profesional */ 
+.gpro-header { 
+    background: linear-gradient(135deg, var(--ignum-primary), var(--ignum-secondary)); 
+    color: white; 
+    padding: 20px 30px; 
+    border-radius: var(--ignum-radius); 
+    box-shadow: var(--ignum-shadow); 
+    margin-bottom: 30px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+} 
+ECHO est  activado.
+.gpro-logo { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+} 
+ECHO est  activado.
+.gpro-logo-icon { 
+    font-size: 36px; 
+    background: white; 
+    color: var(--ignum-primary); 
+    width: 50px; 
+    height: 50px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+} 
+ECHO est  activado.
+.gpro-user-info { 
+    text-align: right; 
+} 
+ECHO est  activado.
+/* Sistema de grids */ 
+.gpro-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px; 
+    margin: 30px 0; 
+} 
+ECHO est  activado.
+/* Cards profesionales */ 
+.gpro-card { 
+    background: white; 
+    border-radius: var(--ignum-radius); 
+    padding: 25px; 
+    box-shadow: var(--ignum-shadow); 
+    transition: var(--ignum-transition); 
+    border: 1px solid #e0e0e0; 
+} 
+ECHO est  activado.
+.gpro-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15); 
+} 
+ECHO est  activado.
+/* Botones gPro */ 
+.gpro-btn { 
+    padding: 12px 24px; 
+    background: var(--ignum-primary); 
+    color: white; 
+    border: none; 
+    border-radius: 50px; 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: var(--ignum-transition); 
+    display: inline-flex; 
+    align-items: center; 
+    gap: 10px; 
+} 
+ECHO est  activado.
+.gpro-btn:hover { 
+    background: var(--ignum-secondary); 
+    transform: scale(1.05); 
+} 
+ECHO est  activado.
+.gpro-btn-success { 
+    background: var(--ignum-success); 
+} 
+ECHO est  activado.
+.gpro-btn-danger { 
+    background: var(--ignum-danger); 
+} 
+ECHO est  activado.
+/* Formularios */ 
+.gpro-form-group { 
+    margin-bottom: 20px; 
+} 
+ECHO est  activado.
+.gpro-input { 
+    width: 100%; 
+    padding: 12px 15px; 
+    border: 2px solid #e0e0e0; 
+    border-radius: var(--ignum-radius); 
+    font-size: 16px; 
+    transition: var(--ignum-transition); 
+} 
+ECHO est  activado.
+.gpro-input:focus { 
+    border-color: var(--ignum-primary); 
+    outline: none; 
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1); 
+} 
+ECHO est  activado.
+/* Tablas */ 
+.gpro-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    background: white; 
+    border-radius: var(--ignum-radius); 
+    overflow: hidden; 
+    box-shadow: var(--ignum-shadow); 
+} 
+ECHO est  activado.
+.gpro-table th { 
+    background: var(--ignum-primary); 
+    color: white; 
+    padding: 15px; 
+    text-align: left; 
+} 
+ECHO est  activado.
+.gpro-table td { 
+    padding: 12px 15px; 
+    border-bottom: 1px solid #eee; 
+} 
+ECHO est  activado.
+.gpro-table tr:hover { 
+    background: #f9f9f9; 
+} 

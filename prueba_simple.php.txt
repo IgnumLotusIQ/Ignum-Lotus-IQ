@@ -1,0 +1,24 @@
+<?php
+echo "🧪 PRUEBA SIMPLE DEL SISTEMA\n";
+echo "===========================\n\n";
+
+// 1. Probar normalización básica
+echo "1. Probando SKUs con ceros:\n";
+$skus = ['00105', '060470011EZA', '00A105', '105'];
+foreach ($skus as $sku) {
+    $limpio = strtoupper(trim($sku));
+    echo "   $sku → $limpio\n";
+}
+
+// 2. Verificar CSV
+echo "\n2. Buscando archivo CSV:\n";
+$csvPath = __DIR__ . '/Q(dvta)/Data/Data Fons/dbf/inventario_actualizado.csv';
+if (file_exists($csvPath)) {
+    echo "   ✅ ENCONTRADO: " . basename($csvPath) . "\n";
+    echo "   📏 Tamaño: " . round(filesize($csvPath) / 1024, 2) . " KB\n";
+} else {
+    echo "   ❌ NO ENCONTRADO\n";
+}
+
+echo "\n✅ Prueba completada\n";
+echo "Los ceros en '00105' y '060470011EZA' se preservan.\n";

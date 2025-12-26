@@ -1,0 +1,52 @@
+<?php
+// prueba_skus_reales.php
+// Probar normalizador con SKUs reales del CSV
+
+require_once 'athanorIgnis_normalizador_skus_V2.php';
+
+echo "🧪 PRUEBA CON SKUS REALES DEL INVENTARIO\n";
+echo str_repeat("=", 50) . "\n\n";
+
+// SKUs reales extraídos del CSV
+$skusReales = [
+    '5624R164',        // Mixto
+    '666601374P',      // Números + letra final
+    'S.01.010',        // Con puntos y ceros
+    '564004701KP',     // Números + letras finales
+    '060470011EZA',    // CON CEROS INICIALES IMPORTANTE
+    '2L32C12',         // Letras y números mezclados
+    '9092500003',      // Solo números
+    '7020012100',      // Solo números
+    '00A105',          // Test de ceros con letra
+    '00105',           // Test de solo números con ceros
+];
+
+foreach ($skusReales as $sku) {
+    // Probar normalizador VIEJO (si existe)
+    $normalizadoViejo = '';
+    if (class_exists('NormalizadorSkus')) {
+        require_once 'athanorIgnis_normalizador_skus.php';
+        $normalizadoViejo = NormalizadorSkus::normalizar($sku);
+    }
+    
+    // Probar normalizador NUEVO V2
+    $normalizadoNuevo = NormalizadorSkusV2::normalizar($sku);
+    
+    // Mostrar comparación
+    echo "SKU Original:    $sku\n";
+    if ($normalizadoViejo) {
+        echo "Normalizado VIEJO: $normalizadoViejo\n";
+    }
+    echo "Normalizado NUEVO: $normalizadoNuevo\n";
+    
+    // Ver si hay diferencia
+    if ($normalizadoViejo && $normalizadoViejo !== $normalizadoNuevo) {
+        echo "⚠️  ¡DIFERENCIA! El viejo cambió los ceros\n";
+    }
+    
+    // Mostrar candidatos
+    $candidatos = NormalizadorSkusV2::extraerCandidatosPadre($normalizadoNuevo);
+    echo "Candidatos búsqueda: " . implode(', ', $candidatos) . "\n";
+    
+    echo str_repeat('-', 50) . "\n";
+}

@@ -1,0 +1,4 @@
+<?php
+echo "HOLA MUNDO\n";
+echo "Test PHP funcionando\n";
+?>

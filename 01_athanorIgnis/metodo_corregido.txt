@@ -1,0 +1,55 @@
+﻿    /**
+     * FASE 2: Extraer candidatos a SKU padre - VERSIÓN CORREGIDA
+     * Solo devuelve candidatos válidos (no segmentos triviales)
+     */
+    public static function extraerCandidatosPadre($skuNormalizado) {
+        $candidatos = [];
+        
+        // Candidato A: SKU completo normalizado
+        $candidatos['completo'] = $skuNormalizado;
+        
+        // Candidato B: Sin sufijos alfabéticos finales
+        $sinSufijo = preg_replace('/[A-Z]+$/', '', $skuNormalizado);
+        if ($sinSufijo !== $skuNormalizado && strlen($sinSufijo) >= 3) {
+            $candidatos['sin_sufijo_alfabetico'] = $sinSufijo;
+        }
+        
+        // Candidato C: Solo parte numérica inicial (mínimo 3 dígitos)
+        preg_match('/^(\d{3,})/', $skuNormalizado, $match);
+        if (!empty($match[1]) && $match[1] !== $skuNormalizado) {
+            $candidatos['numerico_inicial'] = $match[1];
+        }
+        
+        // Candidato D: Segmentos significativos (no solo números pequeños)
+        $segmentos = explode('.', $skuNormalizado);
+        if (count($segmentos) > 1) {
+            // Solo considerar segmentos con longitud >= 2
+            $segmentosSignificativos = array_filter($segmentos, function($seg) {
+                return strlen($seg) >= 2;
+            });
+            
+            if (!empty($segmentosSignificativos)) {
+                $primerSegmentoSignificativo = reset($segmentosSignificativos);
+                if ($primerSegmentoSignificativo !== $skuNormalizado) {
+                    $candidatos['primer_segmento_significativo'] = $primerSegmentoSignificativo;
+                }
+            }
+            
+            // Primeros 2 segmentos (si ambos existen)
+            if (count($segmentos) >= 2) {
+                $primeros2 = $segmentos[0] . '.' . $segmentos[1];
+                if ($primeros2 !== $skuNormalizado) {
+                    $candidatos['primeros_2_segmentos'] = $primeros2;
+                }
+            }
+        }
+        
+        // Filtrar: eliminar candidatos triviales o iguales al original
+        $candidatos = array_filter($candidatos, function($valor) use ($skuNormalizado) {
+            return $valor !== $skuNormalizado && 
+                   strlen($valor) >= 3 && 
+                   !is_numeric($valor) || (is_numeric($valor) && intval($valor) > 99);
+        });
+        
+        return array_unique($candidatos);
+    }
