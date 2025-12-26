@@ -1,0 +1,7 @@
+{ 
+  "nombre": "Qdvta Analytics", 
+  "version": "1.0.0", 
+  "algoritmo": "../../05_axisCor/gAlg_qdvta/dxC_qdvta_universal.js", 
+  "datos": "data/", 
+  "niveles": ["MACRO", "DETALLE", "TXT_EXPORT"] 
+} 

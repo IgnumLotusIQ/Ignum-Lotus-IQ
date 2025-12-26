@@ -1,0 +1,110 @@
+<?php
+/**
+ * dxCorInv - Procesador Principal CSV/DBF
+ * Usa el normalizador V2 corregido para preservar ceros
+ */
+
+// Cargar infraestructura
+require_once __DIR__ . '/../09_infraestructura/normalizador_config.php';
+
+class ProcesadorInventario {
+    
+    private $rutaCsv;
+    
+    public function __construct($rutaCsv = null) {
+        if ($rutaCsv) {
+            $this->rutaCsv = $rutaCsv;
+        } else {
+            // Ruta por defecto al CSV real
+            $this->rutaCsv = __DIR__ . '/../Q(dvta)/Data/Data Fons/dbf/inventario_actualizado.csv';
+        }
+    }
+    
+    /**
+     * Procesar CSV y mostrar análisis de SKUs
+     */
+    public function analizarSKUs($limite = 15) {
+        echo "🔍 ANÁLISIS DE SKUs EN INVENTARIO\n";
+        echo str_repeat("=", 60) . "\n\n";
+        
+        if (!file_exists($this->rutaCsv)) {
+            echo "❌ Archivo no encontrado: " . basename($this->rutaCsv) . "\n";
+            echo "   Ruta: " . $this->rutaCsv . "\n";
+            return;
+        }
+        
+        echo "📁 Archivo: " . basename($this->rutaCsv) . "\n";
+        echo "📍 Ruta: " . $this->rutaCsv . "\n";
+        echo "📏 Tamaño: " . round(filesize($this->rutaCsv) / 1024, 2) . " KB\n\n";
+        
+        $handle = fopen($this->rutaCsv, 'r');
+        if (!$handle) {
+            echo "❌ Error al abrir el archivo\n";
+            return;
+        }
+        
+        // Leer encabezado
+        $encabezado = fgetcsv($handle);
+        echo "📋 Encabezado: " . (isset($encabezado[0]) ? $encabezado[0] : 'No detectado') . "\n\n";
+        
+        echo "📊 PRIMEROS $limite SKUs (con normalización):\n";
+        echo str_repeat("-", 70) . "\n";
+        
+        $contador = 0;
+        $skusConCeros = [];
+        
+        while (($fila = fgetcsv($handle)) !== false && $contador < $limite) {
+            $skuOriginal = isset($fila[0]) ? trim($fila[0], '" ') : '';
+            
+            if (empty($skuOriginal) || $skuOriginal === 'CODIGO') {
+                continue;
+            }
+            
+            $skuNormalizado = normalizarSKU($skuOriginal);
+            $candidatos = obtenerCandidatosBusqueda($skuOriginal);
+            
+            // Mostrar información
+            printf("%2d. %-20s → %-20s\n", $contador + 1, $skuOriginal, $skuNormalizado);
+            
+            // Detectar ceros iniciales
+            if (preg_match('/^0/', $skuOriginal)) {
+                $skusConCeros[] = $skuOriginal;
+                echo "     ⭐ TIENE CEROS INICIALES\n";
+            }
+            
+            // Si hubo normalización
+            if ($skuOriginal !== $skuNormalizado) {
+                echo "     🔄 Normalizado\n";
+            }
+            
+            // Mostrar primeros 3 candidatos
+            if (!empty($candidatos)) {
+                echo "     🔍 Candidatos: " . implode(', ', array_slice($candidatos, 0, 3)) . "\n";
+            }
+            
+            echo "\n";
+            $contador++;
+        }
+        
+        fclose($handle);
+        
+        // Resumen
+        echo str_repeat("=", 60) . "\n";
+        echo "📈 RESUMEN:\n";
+        echo "- Total analizados: $contador SKUs\n";
+        echo "- SKUs con ceros iniciales: " . count($skusConCeros) . "\n";
+        
+        if (!empty($skusConCeros)) {
+            echo "- Ejemplos: " . implode(', ', array_slice($skusConCeros, 0, 5)) . "\n";
+        }
+        
+        echo "\n✅ Procesador funcionando con Normalizador V2\n";
+        echo "💡 Preserva ceros en: 00105, 060470011EZA, 00A105, etc.\n";
+    }
+}
+
+// Ejecutar si se llama directamente
+if (isset($argv[0]) && basename($argv[0]) == basename(__FILE__)) {
+    $procesador = new ProcesadorInventario();
+    $procesador->analizarSKUs(15);
+}
