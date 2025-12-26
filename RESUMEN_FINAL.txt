@@ -1,0 +1,29 @@
+?? SISTEMA COMPLETO CON LOGIN INTEGRADO ? 
+========================================== 
+ 
+?? COLIBRÖ (Login): 
+- login.php (Interfaz login elegante) 
+- auth.php (Autenticaci¢n con usuarios) 
+- logout.php (Cierre de sesi¢n) 
+- 3 usuarios: admin, inventario, auditor 
+ 
+?? ATHANOR IGNIS (N£cleo): 
+- Sistema de sesiones PHP 
+- Middleware de autenticaci¢n 
+- Logger unificado (simulado Atlas) 
+- Permisos por rol 
+ 
+?? dxCorInv/QdvtaAnalytics (PROTEGIDO): 
+- Requiere login para acceso 
+- Header con usuario y logo Ignum 
+- Logs de todas las acciones 
+- Permisos seg£n rol 
+ 
+?? FLUJO DE USO: 
+1. http://localhost/ignum/Colibr¡/login.php 
+2. Ingresar credenciales (ej: admin/ignum2025) 
+3. Redirige a dxCorInv/procesador_principal.php 
+4. Acceder a QdvtaAnalytics o Toma F¡sica 
+5. Todas las acciones se registran en logs/ 
+ 
+?? LISTO PARA PRUEBAS REALES 

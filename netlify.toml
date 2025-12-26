@@ -1,0 +1,3 @@
+[build] 
+  publish = "07_duxFolios/dxCorLog_logistica" 
+  command = "echo 'Building Ignum Lotus IQ frontend'" 

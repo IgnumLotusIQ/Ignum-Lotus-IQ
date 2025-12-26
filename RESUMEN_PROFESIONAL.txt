@@ -1,0 +1,46 @@
+?? IGNUM LOTUS IQ v5.4.07.01D - SISTEMA PROFESIONAL COMPLETO 
+================================================================ 
+ 
+? **SEGURIDAD CUM SERA IMPLEMENTADA:** 
+- Control de Usuarios M£ltiples 
+- Sistema de Entidades (6 m¢dulos) 
+- Matriz de Roles y Permisos 
+- Auditor°a completa de acciones 
+- Logs en Ignum Maestro (iCloud simulado) 
+ 
+?? **DISE•O gPro INTEGRADO:** 
+- Framework CSS profesional 
+- Login elegante Colibr° 
+- Responsive design 
+ 
+?? **MODO DEMO PARA PRESENTACIONES:** 
+- Acceso sin login (demo=true) 
+- Datos de demostraci¢n 
+- Auto-limite de 30 minutos 
+- Banner de modo demo 
+ 
+?? **SISTEMA DE COBRO POR TRANSACCIONES:** 
+- 4 planes (FREE, BASIC, PROFESSIONAL, ENTERPRISE) 
+- Precios por tipo de transacci¢n 
+- Control de l°mites mensuales 
+- Alertas de consumo 
+ 
+?? **M‡DULOS FUNCIONALES:** 
+1. Qdvta Analytics (83 bodegas, 273K productos) 
+2. Toma F°sica con escaneo 
+3. Algoritmo universal en axisCor/ 
+4. Sistema de reportes 
+5. Dashboard con mÇtricas 
+ 
+?? **PARA GITHUB:** 
+- README.md completo 
+- .gitignore configurado 
+- deploy.bat para instalaci¢n 
+- Estructura lista para producci¢n 
+ 
+?? **PR‡XIMOS PASOS:** 
+1. Subir a GitHub 
+2. Configurar CI/CD 
+3. Implementar API real de facturaci¢n 
+4. Conectar con Atlas MongoDB real 
+5. Desarrollar app m¢vil (React Native) 
